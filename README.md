@@ -1,11 +1,13 @@
 # HSRag
 
+[PyPI](https://pypi.org/project/hsrag/) · [Source](https://github.com/harshasuraweera/hsrag) · [Builds](https://github.com/harshasuraweera/hsrag/actions/workflows/ci.yml)
+
 Ask a question and inspect the answer, quote and retrieved documents. For a local demo run the offline example with simulated models. For a live run set `GOOGLE_API_KEY` and run `python examples/ask.py`.
 
 Install with Python 3.11+
 
 ```sh
-python -m pip install git+https://github.com/harshasuraweera/hsrag.git
+python -m pip install hsrag
 ```
 
 ```python
@@ -48,3 +50,7 @@ python -m pip install '.[test]'
 python examples/offline.py
 python -m pytest -q
 ```
+
+## Releases
+
+Update the version in `pyproject.toml` and merge it into `main`. Push a matching tag from that commit, for example `git tag v0.1.1 && git push origin v0.1.1`. The CI workflow runs the tests, builds and checks the wheel and source distribution, then publishes both to PyPI using Trusted Publishing. Branch pushes and pull requests run checks only.
