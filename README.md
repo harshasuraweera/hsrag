@@ -1,8 +1,18 @@
 # HSRag
 
+**Ask a document.** Get an answer, quote and retrieved chunks.
+
+```python
+import hsrag
+
+reply = hsrag.from_file('policy.pdf').ask('How much leave?')
+```
+
+A structured reply. By default, embedding and generation use Google APIs. To reuse an existing store and model, use `hsrag.RAG(db, llm)`.
+
 [PyPI](https://pypi.org/project/hsrag/) · [Source](https://github.com/harshasuraweera/hsrag) · [Builds](https://github.com/harshasuraweera/hsrag/actions/workflows/ci.yml)
 
-Ask a question and inspect the answer, quote and retrieved documents. For a local demo run the offline example with simulated models. For a live run set `GOOGLE_API_KEY` and run `python examples/ask.py`.
+For a local demo run the offline example with simulated models. For a live run set `GOOGLE_API_KEY` and run `python examples/ask.py`.
 
 Install with Python 3.11+
 
@@ -54,3 +64,14 @@ python -m pytest -q
 ## Releases
 
 Update the version in `pyproject.toml` and merge it into `main`. Push a matching tag from that commit, for example `git tag v0.1.1 && git push origin v0.1.1`. The CI workflow runs the tests, builds and checks the wheel and source distribution, then publishes both to PyPI using Trusted Publishing. Branch pushes and pull requests run checks only.
+
+## Which package do I need?
+
+| Task | Package | Use it to |
+| --- | --- | --- |
+| Split documents | [`hschunk`](https://pypi.org/project/hschunk/) | Turn a file into text chunks for indexing |
+| Ask a document | [`hsrag`](https://pypi.org/project/hsrag/) | Get an answer, quote and retrieved chunks |
+| Draft test cases | [`hsgolden`](https://pypi.org/project/hsgolden/) | Prepare questions and reference answers for review |
+| Measure retrieval | [`hsrank`](https://pypi.org/project/hsrank/) | Check the order and coverage of retrieved IDs |
+| Check an answer | [`hseval`](https://pypi.org/project/hseval/) | Verify a response inside your Python code |
+| Run a test suite | [`hsllmtest`](https://pypi.org/project/hsllmtest/) | Connect a system, run cases and inspect failures |
