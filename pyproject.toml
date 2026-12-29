@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [{name = "Harsha Suraweera"}]
+name = "hsrag"
+version = "0.1.0"
+description = "Ask questions over HSChunk files or an existing LangChain vector store."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2,<3", "hschunk>=0.2,<1", "langchain-chroma>=1.2,<2", "langchain-google-genai>=4.6,<5"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Repository = "https://github.com/harshasuraweera/hsrag"
+Issues = "https://github.com/harshasuraweera/hsrag/issues"
